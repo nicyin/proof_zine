@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - 10</title>
+    <link rel="prev" href="9.html">
+    <link rel="next" href="11.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div id="tiled-quote">
+
+        <div class="tiled-quote-piece" id="tile-piece-1">
+            <div class="front-tile">
+                <div class="frame"><img src="10/slices/Slice 1.png"></div>
+                <div class="frame"><img src="10/slices/Slice 1-1.png"></div>
+                <div class="frame"><img src="10/slices/Slice 1-2.png"></div>
+            </div>
+
+            <div class="flipped-tile">
+                <div class="frame"><img src="10/flip-1.png"></div>
+                <div class="frame"><img src="10/flip-1b.png"></div>
+                <div class="frame"><img src="10/flip-1c.png"></div>
+            </div>
+        </div>
+
+        <div class="tiled-quote-piece" id="tile-piece-2">
+            <div class="front-tile">
+                <div class="frame"><img src="10/slices/Slice 2.png"></div>
+                <div class="frame"><img src="10/slices/Slice 2-1.png"></div>
+                <div class="frame"><img src="10/slices/Slice 2-2.png"></div>
+            </div>
+
+            <div class="flipped-tile">
+                <div class="frame"><img src="10/flip-2.png"></div>
+                <div class="frame"><img src="10/flip-2b.png"></div>
+                <div class="frame"><img src="10/flip-2c.png"></div>
+            </div>
+        </div>
+
+        <div class="tiled-quote-piece" id="tile-piece-3">
+            <div class="front-tile">
+                <div class="frame"><img src="10/slices/Slice 3.png"></div>
+                <div class="frame"><img src="10/slices/Slice 3-1.png"></div>
+                <div class="frame"><img src="10/slices/Slice 3-2.png"></div>
+            </div>
+
+            <div class="flipped-tile">
+                <div class="frame"><img src="10/text1-1.png"></div>
+                <div class="frame"><img src="10/text1-2.png"></div>
+                <div class="frame"><img src="10/text1-3.png"></div>
+            </div>
+        </div>
+
+        <div class="tiled-quote-piece" id="tile-piece-4">
+            <div class="front-tile">
+                <div class="frame"><img src="10/slices/Slice 4.png"></div>
+                <div class="frame"><img src="10/slices/Slice 4-1.png"></div>
+                <div class="frame"><img src="10/slices/Slice 4-2.png"></div>
+            </div>
+
+            <div class="flipped-tile">
+                <div class="frame"><img src="10/text2-1.png"></div>
+                <div class="frame"><img src="10/text2-2.png"></div>
+                <div class="frame"><img src="10/text2-3.png"></div>
+            </div>
+        </div>
+
+        <div class="tiled-quote-piece" id="tile-piece-5">
+            <div class="front-tile">
+                <div class="frame"><img src="10/slices/Slice 5.png"></div>
+                <div class="frame"><img src="10/slices/Slice 5-1.png"></div>
+                <div class="frame"><img src="10/slices/Slice 5-2.png"></div>
+            </div>
+
+            <div class="flipped-tile">
+                <div class="frame"><img src="10/flip-5.png"></div>
+                <div class="frame"><img src="10/flip-5b.png"></div>
+                <div class="frame"><img src="10/flip-5c.png"></div>
+            </div>
+        </div>
+
+        <div class="tiled-quote-piece" id="tile-piece-6">
+            <div class="front-tile">
+                <div class="frame"><img src="10/slices/Slice 6.png"></div>
+                <div class="frame"><img src="10/slices/Slice 6-1.png"></div>
+                <div class="frame"><img src="10/slices/Slice 6-2.png"></div>
+            </div>
+
+            <div class="flipped-tile">
+                <div class="frame"><img src="10/flip-6.png"></div>
+                <div class="frame"><img src="10/flip-6b.png"></div>
+                <div class="frame"><img src="10/flip-6c.png"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="11.html">
+    <div class="verify-btn">
+        <img src="img/verify.png">
+        <img src="img/verify-hover.png">
+    </div>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+
+        const tiles = document.querySelectorAll('.tiled-quote-piece');
+        const verify = document.querySelector('.verify-btn');
+        
+        tiles.forEach(function(tile, i){
+            const front = loopAnimation(tile.querySelector('.front-tile'), true);
+            const flip = loopAnimation(tile.querySelector('.flipped-tile'), true);
+
+            setTimeout(front.play, i * 50);
+
+            tile.addEventListener('click', function(){
+                tile.classList.toggle('flipped');
+
+                if(tile.classList.contains('flipped')){
+                    front.pause();
+                    flip.show(0);
+                    flip.play();
+                } else {
+                    flip.pause();
+                    front.play();
+                }
+
+                const flipped = document.querySelectorAll('.tiled-quote-piece.flipped');
+                verify.classList.toggle('show', flipped.length === tiles.length);
+            })
+        })
+        
+    </script>
+</body>
+</html>

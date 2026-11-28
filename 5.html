@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - 5</title>
+    <link rel="prev" href="4.html">
+    <link rel="next" href="6.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="big-quote">
+
+        <div id="receipt-wrap">
+            <div id="receipt">
+                <div class="frame"><img src="5/receipt1.png"></div>
+                <div class="frame"><img src="5/receipt2.png"></div>
+                <div class="frame"><img src="5/receipt3.png"></div>
+            </div>
+
+            <div id="receipt-hover"></div>
+
+            <div id="dropdown">
+                <div class="option" id="option-0">
+                    <div class="frame"><img src="5/dropdown-1.png"></div>
+                    <div class="frame"><img src="5/dropdown-2.png"></div>
+                    <div class="frame"><img src="5/dropdown-3.png"></div>
+                </div>
+
+                <div class="option" id="option-1">
+                    <div class="frame"><img src="5/option1-1.png"></div>
+                    <div class="frame"><img src="5/option1-2.png"></div>
+                    <div class="frame"><img src="5/option1-3.png"></div>
+                </div>
+
+                <div class="option" id="option-2">
+                    <div class="frame"><img src="5/option2-1.png"></div>
+                    <div class="frame"><img src="5/option2-2.png"></div>
+                    <div class="frame"><img src="5/option2-3.png"></div>
+                </div>
+
+                <div class="option" id="option-3">
+                    <div class="frame"><img src="5/option3-1.png"></div>
+                    <div class="frame"><img src="5/option3-2.png"></div>
+                    <div class="frame"><img src="5/option3-3.png"></div>
+                </div>
+
+                <div class="hover-area" id="area-0" data-target="option-0"></div>
+                <div class="hover-area" id="area-1" data-target="option-1"></div>
+                <div class="hover-area" id="area-2" data-target="option-2"></div>
+                <div class="hover-area" id="area-3" data-target="option-3"></div>
+            </div>
+        </div>
+        
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const receipt = document.querySelector('#receipt');
+        const anim = loopAnimation(receipt, true);
+        anim.play();
+
+        const expand = document.querySelector('#receipt-hover');
+        const dropdown = document.querySelector('#dropdown');
+        const menu = document.querySelector('#option-0');
+        const animMenu = loopAnimation(menu, true);
+        animMenu.play();
+
+        expand.addEventListener('mouseenter', function(){
+            dropdown.classList.add('open');
+            menu.play();
+        })
+
+        dropdown.addEventListener('mouseleave', function(){
+            dropdown.classList.remove('open');
+            menu.pause();
+        })
+
+        const areas = document.querySelectorAll('.hover-area');
+        areas.forEach(function(area){
+            const target = document.querySelector('#' + area.dataset.target);
+            const wiggle = loopAnimation(target, true);
+
+            area.addEventListener('mouseenter', function(){
+                target.style.opacity = 1;
+                wiggle.play();
+            });
+
+            area.addEventListener('mouseleave', function(){
+                target.style.opacity = 0;
+                wiggle.pause();
+            })
+        })
+
+        const opt1 = document.querySelector('#area-1');
+        const opt2 = document.querySelector('#area-2');
+
+        function wrong(){
+            alert('try again!');
+        }
+
+        opt1.addEventListener('click', wrong);
+        opt2.addEventListener('click', wrong);
+
+        const opt3 = document.querySelector('#area-3');
+        opt3.addEventListener('click', function(){
+            window.location.href = '6.html';
+        })
+    </script>
+</body>
+</html>

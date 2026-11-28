@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - END</title>
+    <link rel="prev" href="10.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="spread">
+            <div class="text">
+                <img src="11/colophon.png">
+
+                <a href="https://nicciyin.com" target="_blank"><div class="credit-hovers" id="hover-1">
+                    <div class="frame"><img src="11/hovers/nicci-hover.png"></div>
+                    <div class="frame"><img src="11/hovers/nicci-hover2.png"></div>
+                </div></a>
+            </div>
+
+            <div id="right-side">
+                <img src="11/credits.png">
+
+                <a href="https://hlnet.neocities.org/il-verse/" target="_blank"><div class="credit-hovers" id="hover-2">
+                    <div class="frame"><img src="11/hovers/ilverse-hover.png"></div>
+                    <div class="frame"><img src="11/hovers/ilverse-hover2.png"></div>
+                </div></a>
+
+                <a href="https://a-g-o-f.com/captcha-generator" target="_blank"><div class="credit-hovers" id="hover-3">
+                    <div class="frame"><img src="11/hovers/agof-hover.png"></div>
+                    <div class="frame"><img src="11/hovers/agof-hover2.png"></div>
+                </div></a>
+
+                <a href="https://ifeelsomuchsha.me/" target="_blank"><div class="credit-hovers" id="hover-4">
+                    <div class="frame"><img src="11/hovers/jackie-hover.png"></div>
+                    <div class="frame"><img src="11/hovers/jackie-hover2.png"></div>
+                </div></a>
+
+                <a href="https://www.are.na/nicci-yin/seeing-like-machines" target="_blank"><div class="credit-hovers" id="hover-5">
+                    <div class="frame"><img src="11/hovers/arena-hover.png"></div>
+                    <div class="frame"><img src="11/hovers/arena-hover2.png"></div>
+                </div></a>
+
+                <a href="https://www.instituteofmachineunlearning.com/workshops.html#captchured" target="_blank"><div class="credit-hovers" id="hover-6">
+                    <div class="frame"><img src="11/hovers/iomu-hover.png"></div>
+                    <div class="frame"><img src="11/hovers/iomu-hover2.png"></div>
+                </div></a>
+            </div>
+    </div>
+    
+
+    <script src="script.js"></script>
+    <script>
+        const hovers = document.querySelectorAll('.credit-hovers');
+        hovers.forEach(function(hover){
+            const anim = loopAnimation(hover, true);
+            hover.addEventListener('mouseenter', anim.play);
+            hover.addEventListener('mouseleave', anim.pause);
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - 4</title>
+    <link rel="prev" href="3.html">
+    <link rel="next" href="5.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="spread">
+            <div class="text"> <!-- text -->
+                <img src="4/text1.png">
+            </div>
+
+            <div id="right-side">
+
+                <div id="traffic-id">
+
+                <a href="5.html"><div class="traffic clickable" id="square-1">
+                    <div class="frame"><img src="4/squares/1-1.png"></div>
+                    <div class="frame"><img src="4/squares/1-2.png"></div>
+                    <div class="frame"><img src="4/squares/1-3.png"></div>
+                </div></a>
+
+                <a href="5.html"><div class="traffic clickable" id="square-2">
+                    <div class="frame"><img src="4/squares/2-1.png"></div>
+                    <div class="frame"><img src="4/squares/2-2.png"></div>
+                    <div class="frame"><img src="4/squares/2-3.png"></div>
+                </div></a>
+
+                <div class="traffic" id="square-3">
+                    <div class="frame"><img src="4/squares/3-1.png"></div>
+                    <div class="frame"><img src="4/squares/3-2.png"></div>
+                    <div class="frame"><img src="4/squares/3-3.png"></div>
+                </div>
+
+                <div class="traffic" id="square-4">
+                    <div class="frame"><img src="4/squares/4-1.png"></div>
+                    <div class="frame"><img src="4/squares/4-2.png"></div>
+                    <div class="frame"><img src="4/squares/4-3.png"></div>
+                </div>
+
+                </div>
+
+
+                <!--<img src="4/text2.png">
+
+                <div class="anim hover-area" id="redundant">
+                    <div class="frame"><img src="4/redundant1.png" class="hover-image"></div>
+                    <div class="frame"><img src="4/redundant2.png" class="hover-image"></div>
+                </div>
+                
+                <div class="anim hover-area" id="outdated">
+                    <div class="frame"><img src="4/outdated1.png" class="hover-image"></div>
+                    <div class="frame"><img src="4/outdated2.png" class="hover-image"></div>
+                </div>
+
+                <div class="anim hover-area" id="wrong">
+                    <div class="frame"><img src="4/wrong1.png" class="hover-image"></div>
+                    <div class="frame"><img src="4/wrong2.png" class="hover-image"></div>
+                </div>
+            -->
+            </div>
+    </div>
+    
+
+    <script src="script.js"></script>
+    <script>
+        /*const hovers = document.querySelectorAll('.hover-area');
+
+        hovers.forEach(function(area) {
+
+            const anim = loopAnimation(area, true);
+            anim.play();
+
+            area.addEventListener('click', function(){
+                window.location.href = '5.html';
+            })
+        })*/
+
+        const traffic = document.querySelectorAll('.traffic');
+        traffic.forEach(function(obj){
+            const square = loopAnimation(obj, true);
+            square.play();
+        })
+    </script>
+</body>
+</html>

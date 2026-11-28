@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - 7</title>
+    <link rel="prev" href="6.html">
+    <link rel="next" href="8.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="spread">
+            <div class="text">
+                <div class="anim" id="move-tile"> <!-- text -->
+                    <div class="frame"><img src="7/captcha1.png"></div>
+                    <div class="frame"><img src="7/captcha2.png"></div>
+                    <div class="frame"><img src="7/captcha3.png"></div>
+                </div>
+
+                <div id="tiles">
+                    <div class="frame"><img src="7/tile1.png"></div>
+                    <div class="frame"><img src="7/tile2.png"></div>
+                    <div class="frame"><img src="7/tile3.png"></div>
+                </div>
+            </div>
+
+            <div id="right-side">
+                <img src="7/review1.png">
+                <a href="8.html">
+                    <div class="next-btn">
+                        <img src="img/next-button.png">
+                        <img src="img/next-hover.png">
+                    </div>
+                </a>
+            </div>
+    </div>
+    
+
+    <script src="script.js"></script>
+    <script>
+        const container = document.querySelector('#move-tile');
+        const anim = loopAnimation(container, true);
+
+        const tiles = document.querySelector('#tiles');
+        const wobbleTiles = loopAnimation(tiles, true);
+
+        anim.play();
+        wobbleTiles.play();
+
+        const dragArea = tiles.parentElement;
+        let dragging = false;
+        let x = 0;
+        let y = 0;
+
+        tiles.addEventListener('pointerdown', function(e){
+            dragging = true;
+
+            const box = tiles.getBoundingClientRect();
+            x = e.clientX - box.left;
+            y = e.clientY - box.top;
+
+            tiles.setPointerCapture(e.pointerId);
+        })
+
+        tiles.addEventListener('pointermove', function(e){
+            if(!dragging){
+                return;
+            }
+
+            const areaBox = dragArea.getBoundingClientRect();
+            const newX = e.clientX - areaBox.left - x;
+            const newY = e.clientY - areaBox.top - y;
+
+            tiles.style.left = ( newX / areaBox.width * 100 ) + '%';
+            tiles.style.top = ( newY / areaBox.height * 100 ) + '%';
+        })
+
+        tiles.addEventListener('pointerup', function(){
+            dragging = false;
+        })
+    </script>
+</body>
+</html>

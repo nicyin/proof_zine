@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - 6</title>
+    <link rel="prev" href="5.html">
+    <link rel="next" href="7.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="big-quote">
+
+            <img src="6/quote1.png">
+            
+            <div class="anim" id="pretending">
+                <div class="frame"><img src="6/quote2.png"></div>
+                <div class="frame"><img src="6/quote3.png"></div>
+                <div class="frame"><img src="6/quote4.png"></div>
+            </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const container = document.querySelector('#pretending');
+        const anim = loopAnimation(container, true);
+
+        anim.pause();
+
+        container.addEventListener('mouseenter', function(){
+            container.style.opacity = 1;
+            anim.play();
+        });
+
+        container.addEventListener('mouseleave', function(){
+            container.style.opacity = 0;
+            anim.pause();
+        });
+
+        container.addEventListener('click', function(){
+            window.location.href = '7.html';
+        })
+
+    </script>
+</body>
+</html>

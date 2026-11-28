@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - 2</title>
+    <link rel="prev" href="1.html">
+    <link rel="next" href="3.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="spread">
+            <div class="text"> <!-- text -->
+                <img src="2/text1.png">
+            </div>
+
+            <div class="anim" id="notes"> <!-- animation section? -->
+                <div class="frame"><a href="3.html"><img src="2/note1.png"></a></div>
+                <div class="frame"><a href="3.html"><img src="2/note2.png"></a></div>
+                <div class="frame"><a href="3.html"><img src="2/note3.png"></a></div>
+                
+                <!--<div id="answer-buttons">
+                    <label class="answer-option" for="yes">
+                        <input type="radio" class="answer" id="radio-y" name="answer" value="yes"> yes</label><br>
+                      <label class="answer-option" for="no"><input type="radio" class="answer" id="radio-n" name="answer" value="no"> no</label>
+                      
+                </div>-->
+            </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        const container = document.querySelector('#notes');
+        const anim = loopAnimation(container, true);
+
+        anim.play();
+        container.addEventListener('mouseenter', anim.pause);
+        container.addEventListener('mouseleave', anim.play);
+
+        /* function answer(){
+
+            const choice = document.querySelector('input[name="answer"]:checked');
+
+            if(choice === null) {
+                return;
+            }
+
+            if(choice.value === 'yes') {
+                //console.log('yes');
+                //window.location.href = '3.html';
+                alert('are you sure?');
+            } else {
+                //console.log('no');
+                window.location.href = '3.html';
+            }
+        }
+
+        document.querySelector('#radio-y').addEventListener('change', answer)
+        document.querySelector('#radio-n').addEventListener('change', answer) */
+
+        //replace hover image with diff one
+
+        
+    </script>
+</body>
+</html>

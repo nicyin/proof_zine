@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - 8</title>
+    <link rel="prev" href="7.html">
+    <link rel="next" href="9.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="spread">
+            <div class="text">
+                <div class="anim" id="puzz"> 
+                    <div class="frame"><img src="8/captcha1.png"></div>
+                    <div class="frame"><img src="8/captcha2.png"></div>
+                    <div class="frame"><img src="8/captcha3.png"></div>
+                </div>
+
+                <div id="slide-strip">
+                    <img src="8/strip.png">
+                </div>
+
+                <div id="slide-btn">
+                    <div class="frame"><img src="8/button01.png"></div>
+                    <div class="frame"><img src="8/button02.png"></div>
+                    <div class="frame"><img src="8/button03.png"></div>
+                </div>
+
+                <div id="piece">
+                    <img src="8/piece.png">
+                </div>
+            </div>
+
+            <div id="right-side">
+                <img src="8/review2.png">
+
+                <a href="9.html">
+                    <div class="next-btn">
+                        <img src="img/next-button.png">
+                        <img src="img/next-hover.png">
+                    </div>
+                </a>
+            </div>
+    </div>
+    
+
+    <script src="script.js"></script>
+    <script>
+        const puzzles = document.querySelector('#puzz');
+        const anim = loopAnimation(puzzles, true);
+
+        const slide = document.querySelector('#slide-btn');
+        const buttonAnim = loopAnimation(slide, true);
+
+        const strip = document.querySelector('#slide-strip');
+        const dragArea = slide.parentElement;
+        let dragging = false;
+        let x = 0;
+
+        const piece = document.querySelector('#piece');
+
+        anim.play();
+        buttonAnim.play();
+
+        function setHandle(b){
+            slide.style.left = (b / dragArea.offsetWidth * 100 ) + '%'; // slide-btn's pos from left edge
+
+            const visible = b + slide.offsetWidth / 2 - strip.offsetLeft; // how much of strip shown is slide-btn's center minus strip's left edge
+            const hidden = (1 - visible / strip.offsetWidth) * 100;
+            strip.style.clipPath = 'inset(0 ' + hidden + '% 0 0 )';
+
+            //puzzle piece rotation
+            const min = strip.offsetLeft;
+            const max = strip.offsetLeft + strip.offsetWidth - slide.offsetWidth;
+            movePiece((b - min) / (max - min));
+        }
+
+        slide.addEventListener('pointerdown', function(e){
+            dragging = true;
+            x = e.clientX - slide.getBoundingClientRect().left;
+            slide.setPointerCapture(e.pointerId);
+            buttonAnim.pause();
+        })
+
+        slide.addEventListener('pointermove', function(e){
+            if(!dragging){
+                return;
+            }
+
+            const left = dragArea.getBoundingClientRect().left;
+            let newX = e.clientX - left - x;
+
+            const min = strip.offsetLeft; //slide-btn left edge at strip's left
+            const max = strip.offsetLeft + strip.offsetWidth - slide.offsetWidth; // slide-btm right edge at strip's right
+
+            if(newX < min){
+                newX = min;
+            };
+            if(newX > max){
+                newX = max;
+            }
+
+            setHandle(newX);
+        })
+
+        slide.addEventListener('pointerup', function(){
+            dragging = false;
+            buttonAnim.play();
+            setHandle(strip.offsetLeft);
+        })
+
+        function movePiece(p){
+            const angle = p * 25;
+            const dist = p * 0.05 * dragArea.offsetWidth;
+            piece.style.transform = 'translateX(' + dist + 'px) rotate(' + angle + 'deg)';
+        }
+
+    </script>
+</body>
+</html>

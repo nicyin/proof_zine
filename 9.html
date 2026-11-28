@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROOF - 9</title>
+    <link rel="prev" href="8.html">
+    <link rel="next" href="10.html">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="spread">
+            <div class="text">
+                <div class="anim" id="by-hand"> <!-- text -->
+                    <div class="frame"><img src="9/captcha1.png"></div>
+                    <div class="frame"><img src="9/captcha2.png"></div>
+                    <div class="frame"><img src="9/captcha3.png"></div>
+                </div>
+
+                <div class="objects" id="shape-1">
+                    <div class="frame"><img src="9/shapes/1-1.png"></div>
+                    <div class="frame"><img src="9/shapes/1-2.png"></div>
+                    <div class="frame"><img src="9/shapes/1-3.png"></div>
+                </div>
+
+                <div class="objects" id="shape-2">
+                    <div class="frame"><img src="9/shapes/2-1.png"></div>
+                    <div class="frame"><img src="9/shapes/2-2.png"></div>
+                    <div class="frame"><img src="9/shapes/2-3.png"></div>
+                </div>
+
+                <div class="objects" id="shape-3">
+                    <div class="frame"><img src="9/shapes/3-1.png"></div>
+                    <div class="frame"><img src="9/shapes/3-2.png"></div>
+                    <div class="frame"><img src="9/shapes/3-3.png"></div>
+                </div>
+
+                <div class="objects" id="shape-4">
+                    <div class="frame"><img src="9/shapes/4-1.png"></div>
+                    <div class="frame"><img src="9/shapes/4-2.png"></div>
+                    <div class="frame"><img src="9/shapes/4-3.png"></div>
+                </div>
+
+                <div class="objects" id="shape-5">
+                    <div class="frame"><img src="9/shapes/5-1.png"></div>
+                    <div class="frame"><img src="9/shapes/5-2.png"></div>
+                    <div class="frame"><img src="9/shapes/5-3.png"></div>
+                </div>
+
+                <div class="objects" id="shape-6">
+                    <div class="frame"><img src="9/shapes/6-1.png"></div>
+                    <div class="frame"><img src="9/shapes/6-2.png"></div>
+                    <div class="frame"><img src="9/shapes/6-3.png"></div>
+                </div>
+            </div>
+
+            <div id="right-side">
+                <img src="9/review3.png">
+
+                <a href="10.html">
+                    <div class="next-btn">
+                        <img src="img/next-button.png">
+                        <img src="img/next-hover.png">
+                    </div>
+                </a>
+            </div>
+    </div>
+    
+
+    <script src="script.js"></script>
+    <script>
+        const container = document.querySelector('#by-hand');
+        const anim = loopAnimation(container, true);
+        anim.play();
+
+        const objs = document.querySelectorAll('.objects');
+        objs.forEach(function(obj){
+            const shape = loopAnimation(obj, true);
+            obj.addEventListener('mouseenter', shape.play);
+            obj.addEventListener('mouseleave', shape.pause);
+            obj.addEventListener('click', function(){
+                obj.classList.toggle('selected');
+            })
+        })
+    </script>
+</body>
+</html>
