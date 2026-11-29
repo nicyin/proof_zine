@@ -10,9 +10,33 @@
 </head>
 <body>
 
-    <a href="1.html">proof</a>
+    <div id="title-page">
 
-    <script src="script.js">
+        <a href="1.html">
+            <div id="title">
+                <div class="frame"><img src="img/title1.png"></div>
+                <div class="frame"><img src="img/title2.png"></div>
+            </div>
+        </a>
+
+        <img id="title-cap" src="img/title-cap.png">
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const title = document.querySelector('#title');
+        const anim = loopAnimation(title, true);
+        const cap = document.querySelector("#title-cap");
+
+        title.addEventListener('mouseenter', function(){
+            anim.play();
+            cap.src = 'img/title-cap-hover.png';
+        });
+        title.addEventListener('mouseleave', function(){
+            anim.pause();
+            cap.src = 'img/title-cap.png';
+        });
     </script>
 </body>
 </html>
