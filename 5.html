@@ -69,14 +69,19 @@
         const animMenu = loopAnimation(menu, true);
         animMenu.play();
 
+        expand.addEventListener('click', function(){
+            dropdown.classList.add('open');
+            animMenu.play();
+        })
+
         expand.addEventListener('mouseenter', function(){
             dropdown.classList.add('open');
-            menu.play();
+            animMenu.play();
         })
 
         dropdown.addEventListener('mouseleave', function(){
             dropdown.classList.remove('open');
-            menu.pause();
+            animMenu.pause();
         })
 
         const areas = document.querySelectorAll('.hover-area');

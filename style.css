@@ -120,40 +120,6 @@ html, body {
     position: relative;
 }
 
-/*-------------------- .hover-area {
-    position: absolute;
-    width: 24%;
-    opacity: 1;
-}
-
-.hover-area .frame img {
-    width: 100%;
-}
-
-.hover-area:hover {
-    cursor: crosshair;
-    box-shadow: 0 0 8px 2px rgba(0, 255, 247, 0.8);
-}
-
-.hover-area:hover .frame img {
-    opacity: 0;
-}
-
-#redundant {
-    top: 36%;
-    left: 18%;
-}
-
-#outdated {
-    top: 46%;
-    left: 34%;
-}
-
-#wrong {
-    top: 64%;
-    left: 17%;
-} ----------------------*/
-
 #traffic-id {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
