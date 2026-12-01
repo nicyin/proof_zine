@@ -84,7 +84,7 @@ body:has(> .big-quote), body:has(> #tiled-quote), body:has(> #title-page){
     margin: 0;
 }
 
-img#title-cap {
+img#title-cap, img#title-keys {
     width: 70%;
     justify-self: center;
 }

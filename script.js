@@ -26,6 +26,8 @@ function loopAnimation(container, loop) {
     }
 
     function play(){
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        
         if(timer === null){
             timer = setInterval(counting, MS);
         }
